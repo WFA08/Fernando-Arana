@@ -1,4 +1,18 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Sriracha&display=swap');
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+:root {
+    --background: #081b29;
+    --background-card: #102b3d;
+    --primary: #00abf0;
+    --text: #ededed;
+    --muted: #b8c7d1;
+    --transition: 0.5s ease-in-out;
+}
 
 * {
     margin: 0;
@@ -7,459 +21,891 @@
     font-family: 'Sriracha', cursive;
 }
 
-/* El body ahora maneja el fondo y la altura de la pantalla */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    color: #ededed;
-    background-color: #081b29;
-    /* Fondo fijo */
-    height: 100vh;
-    overflow-y: auto;
+    color: var(--text);
+    background: var(--background);
+    min-height: 100vh;
     overflow-x: hidden;
 }
 
-/* --- HEADER / NAVIGATION (Se mantiene fijo) --- */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================
+   HEADER Y NAVBAR
+========================================= */
 
 .header {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
+    min-height: 85px;
     padding: 20px 10%;
-    background: transparent;
+
+    background: rgba(8, 27, 41, 0.94);
+    backdrop-filter: blur(10px);
+
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 100;
+
+    z-index: 1000;
 }
 
 .logo {
     font-size: 25px;
-    color: #ededed;
+    color: var(--text);
     text-decoration: none;
     font-weight: 600;
+    white-space: nowrap;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 30px;
 }
 
 .navbar a {
-    font-size: 18px;
-    color: #ededed;
+    position: relative;
+    font-size: 17px;
+    color: var(--text);
     text-decoration: none;
     font-weight: 500;
-    margin-left: 35px;
+    transition: 0.3s;
 }
 
 .navbar a:hover,
 .navbar a.active {
-    color: #00abf0;
+    color: var(--primary);
 }
 
-/* --- ÁREA SOCIAL (Se mantiene fija) --- */
+.navbar a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: 0.3s;
+}
+
+.navbar a:hover::after,
+.navbar a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   REDES SOCIALES
+========================================= */
+
 .home-sci {
     position: fixed;
-    /* CRÍTICO: Fija la posición */
     bottom: 40px;
     left: 10%;
-    /* Alinea con el padding del contenido */
+
     width: 170px;
+
     display: flex;
     justify-content: space-between;
-    z-index: 90;
+
+    z-index: 900;
 }
 
 .home-sci a {
     position: relative;
+
     display: inline-flex;
     justify-content: center;
     align-items: center;
+
     width: 40px;
     height: 40px;
-    background: transparent;
-    border: 2px solid #00abf0;
+
+    border: 2px solid var(--primary);
     border-radius: 50%;
+
     font-size: 20px;
-    color: #00abf0;
+    color: var(--primary);
     text-decoration: none;
-    z-index: 1;
+
     overflow: hidden;
-    transition: .5s;
+    transition: 0.5s;
 }
 
 .home-sci a:hover {
-    color: #081b29;
+    color: var(--background);
+    background: var(--primary);
+    box-shadow: 0 0 15px rgba(0, 171, 240, 0.5);
 }
 
-.home-sci a::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 100%;
-    background: #00abf0;
-    z-index: -1;
-    transition: .5s;
-}
 
-.home-sci a:hover::before {
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.main-content-container {
     width: 100%;
+    min-height: 100vh;
 }
 
 
-/* --- SECCIONES PRINCIPALES (Contenedor que cambia) --- */
+/* =========================================
+   SISTEMA DE SECCIONES
+========================================= */
 
-/* Definición de la animación */
+.home,
+.about,
+.projects,
+.labs {
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 120px 10% 70px;
+
+    opacity: 0;
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    transition: opacity var(--transition);
+}
+
+
+/* Secciones visibles */
+
+.active-section {
+    display: flex !important;
+    opacity: 1;
+}
+
+
+/* Animaciones de entrada y salida */
+
 @keyframes fadeIn {
     from {
         opacity: 0;
+        transform: translateY(12px);
     }
 
     to {
         opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* Estilos base para todas las secciones (ocupan el 100% del contenedor) */
-.home,
-.about,
-.projects,
-.shop {
-    height: 100vh;
-    /* Ocupa la altura completa de la vista */
-    width: 100%;
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
 
-    /* Propiedades de Transición y Opacidad */
-    transition: opacity 0.5s ease-in-out;
-    opacity: 0;
-    display: none;
-
-    /* Configuración compartida de Flexbox */
-    align-items: center;
-    /* Centrado vertical compartido */
-    padding: 0 10%;
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
 }
 
-/* === REGLAS ESPECÍFICAS PARA EL LAYOUT === */
+.is-entering {
+    animation: fadeIn 0.5s ease forwards;
+}
 
-/* HOME: Mantener layout de 2 columnas */
+.is-leaving {
+    animation: fadeOut 0.5s ease forwards;
+}
+
+
+/* =========================================
+   INICIO
+========================================= */
+
 .home {
-    justify-content: space-between;
     flex-direction: row;
+    justify-content: space-between;
+    gap: 50px;
 }
 
-/* OTRAS SECCIONES: Centrar contenido, elevarlo y usar diseño de 1 columna */
-.about,
-.projects,
-.shop {
-    justify-content: center;
-    /* Centrado horizontal del bloque */
-    flex-direction: column;
-    /* Apila el contenido verticalmente */
-    min-height: 100vh;
-    height: auto;
-    /* CRÍTICO: Desplaza el contenido hacia arriba */
-    padding-top: 100px;
-    padding-bottom: 50px;
-    /* Asegura espacio si el scroll llega al final */
-    /* Asegura que la sección completa tenga un alineamiento de texto por defecto */
-    text-align: center;
-}
-
-/* Nuevos estilos para los bloques de contenido de Sobre Mí (Permite la animación) */
-.about-section-block {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    /* Transición suave para el efecto de scroll */
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out, visibility 0.6s;
-    /* Asegura que los márgenes entre bloques funcionen correctamente */
-    margin-bottom: 20px;
-}
-
-/* Clase para ocultar los bloques con efecto */
-.about-section-block.is-hidden {
-    opacity: 0;
-    visibility: hidden;
-    /* Desplazamiento ligero hacia abajo para el efecto de "desaparición" */
-    transform: translateY(20px);
-}
-
-
-/* CLASE 1: Oculta la sección completamente (usada después del fade-out) */
-.hidden-section {
-    display: none !important;
-}
-
-/* CLASE 2: Muestra el contenido y aplica la animación de entrada */
-.active-section {
-    display: flex !important;
-    /* Muestra el contenido */
-    opacity: 1;
-    animation: fadeIn 0.8s ease-in-out forwards;
-}
-
-/* --- ÁREA DE CONTENIDO Y COLUMNAS --- */
-
-/* Contenedor de texto (Columna izquierda) */
-.home-content,
-.about-content,
-.projects-content,
-.shop-content {
-    /* Por defecto, width: 50% para .home-content */
-    width: 50%;
+.home-content {
+    width: 55%;
     text-align: left;
-    /* Necesario para el scroll fade: */
-    transition: opacity 0.5s ease-out;
 }
 
-/* CRÍTICO: Anular el width y centrar el bloque de texto para las secciones centradas */
-.about-content,
-.projects-content,
-.shop-content {
-    width: 70%;
-    /* Mantiene el bloque de contenido al 70% del espacio */
-    max-width: 800px;
-    /* Impide que sea ridículamente ancho en monitores grandes */
-    text-align: left;
-    margin: 0 auto;
-}
-
-/* Centra el título principal de la sección */
-.about-content h2,
-.projects-content h2,
-.shop-content h2 {
-    font-size: 48px;
-    color: #00abf0;
-    margin-bottom: 30px;
-    /* Espacio después del título principal */
-    text-align: center;
-}
-
-/* Estilos para los iconos de Font Awesome en los títulos de About Me */
-.about-content h2 .fas,
-.about-content h3 .fas {
-    color: #00abf0;
-    margin-right: 10px;
-    /* Añade un poco de espacio a la derecha del icono */
-}
-
-
-/* Estilos de subtítulos (h3) dentro del contenido de About */
-.about-content h3 {
-    font-size: 28px;
-    font-weight: 600;
-    color: #ededed;
-    /* Mantiene el color blanco */
-    margin-top: 35px;
-    /* Espacio grande antes de cada subsección */
-    margin-bottom: 15px;
-    border-bottom: 2px solid rgba(0, 171, 240, 0.5);
-    /* Línea de énfasis sutil */
-    padding-bottom: 5px;
-}
-
-/* Estilos de párrafos de contenido */
-.about-content p,
-.projects-content p,
-.shop-content p {
-    text-align: center;
-    font-size: 18px;
-    line-height: 1.8;
-    /* Aumenta el interlineado para mejor lectura */
-    margin-bottom: 20px;
-    /* Espacio entre párrafos */
-}
-
-/* Estilos para el texto resaltado (strong) */
-.about-content strong {
-    color: #00abf0;
-    /* Color de acento para términos clave (MERN, Linux, Ciberseguridad) */
-    font-weight: 700;
-}
-
-
-/* Estilos de la sección HOME */
 .home-content h1 {
-    font-size: 56px;
+    font-size: clamp(36px, 4vw, 56px);
     font-weight: 700;
     line-height: 1.2;
 }
 
 .home-content h3 {
-    font-size: 32px;
-    font-weight: 700;
-    color: #00abf0;
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--primary);
+    margin-top: 10px;
 }
 
 .home-content p {
-    font-size: 16px;
-    margin: 20px 0 40px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px 0 35px;
+    color: var(--muted);
 }
 
 
+/* =========================================
+   FOTOGRAFÍA Y HALO
+========================================= */
 
-/* --- IMAGEN DE PERFIL Y DIFUMINADO (Halo) --- */
+.home-image {
+    flex-shrink: 0;
 
-/* Contenedor de la Imagen (Columna Derecha Fija en HOME) */
-.home>div:nth-child(2),
-.about>div:nth-child(2),
-.projects>div:nth-child(2),
-.shop>div:nth-child(2) {
-    /* Mantiene el tamaño reservado para la imagen/columna derecha */
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 350px;
     height: 350px;
-}
 
-/* CRÍTICO: Ocultamos las columnas derechas de las secciones centradas */
-.about>div:nth-child(2),
-.projects>div:nth-child(2),
-.shop>div:nth-child(2) {
-    display: none;
-}
-
-
-/* Solo la sección 'home' tiene el halo y la imagen visible */
-.home>div:nth-child(2) {
     overflow: hidden;
     border-radius: 50%;
+
     box-shadow:
-        0 0 0px 5px #00abf0,
-        0 0 15px 10px rgba(0, 171, 240, 0.7),
-        0 0 25px 12px rgba(0, 171, 240, 0.4);
+        0 0 0 5px var(--primary),
+        0 0 20px 10px rgba(0, 171, 240, 0.6),
+        0 0 40px 15px rgba(0, 171, 240, 0.3);
 }
 
-.home>div:nth-child(2) img {
+.home-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-/* --- BOTONES (btn-box) --- */
 
-.home-content .btn-box {
+/* =========================================
+   BOTONES PRINCIPALES
+========================================= */
+
+.btn-box {
     display: flex;
-    justify-content: space-between;
+    gap: 15px;
     width: 345px;
+    max-width: 100%;
     height: 50px;
 }
 
 .btn-box a {
     position: relative;
+
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 150px;
-    height: 100%;
-    background: #00abf0;
-    border: 2px solid #00abf0;
+
+    flex: 1;
+
+    background: var(--primary);
+    border: 2px solid var(--primary);
     border-radius: 8px;
-    font-size: 19px;
-    color: #081b29;
+
+    font-size: 16px;
+    color: var(--background);
     text-decoration: none;
     font-weight: 600;
-    letter-spacing: 1px;
-    z-index: 1;
+
     overflow: hidden;
-    transition: .5s;
+    transition: 0.3s;
 }
 
 .btn-box a:hover {
-    color: #00abf0;
+    background: transparent;
+    color: var(--primary);
+    transform: translateY(-3px);
 }
 
 .btn-box a:nth-child(2) {
     background: transparent;
-    color: #00abf0;
+    color: var(--primary);
 }
 
 .btn-box a:nth-child(2):hover {
-    color: #081b29;
+    background: var(--primary);
+    color: var(--background);
 }
 
-.btn-box a:nth-child(2)::before {
-    background: #00abf0;
+
+/* =========================================
+   SOBRE MÍ
+========================================= */
+
+.about {
+    justify-content: center;
 }
 
-.btn-box a::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 100%;
-    background: #081b29;
-    z-index: -1;
-    transition: .5s;
-}
-
-.btn-box a:hover::before {
+.about-content {
     width: 100%;
+    max-width: 900px;
+    text-align: left;
+}
+
+.about-content h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--primary);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.about-content h3 {
+    font-size: 27px;
+    color: var(--text);
+    margin-top: 35px;
+    margin-bottom: 15px;
+
+    border-bottom: 2px solid rgba(0, 171, 240, 0.5);
+    padding-bottom: 8px;
+}
+
+.about-content h3 i {
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+.about-content p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.about-content strong {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.about-section-block {
+    margin-bottom: 30px;
 }
 
 
+/* =========================================
+   PROYECTOS
+========================================= */
+
+.projects {
+    justify-content: flex-start;
+}
+
+.projects-content {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.projects-content h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.projects-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+
+/* Cuadrícula */
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    /* 3 columnas */
-    gap: 20px;
-    padding: 20px;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto;
 }
 
+
+/* Tarjetas */
+
 .project-card {
-    background: #f4f4f4;
-    color: #081b29;
-    padding: 50px;
-    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-height: 300px;
+    padding: 30px 20px;
+
+    background: var(--background-card);
+    border: 1px solid rgba(0, 171, 240, 0.2);
+    border-radius: 15px;
+
     text-align: center;
-    font-weight: bold;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-    transition: transform .2s;
+
+    transition: 0.3s;
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
+    border-color: var(--primary);
+
+    box-shadow:
+        0 10px 30px rgba(0, 171, 240, 0.12);
 }
 
-/* --- MEDIA QUERIES (Responsividad) --- */
+.project-icon {
+    font-size: 42px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.project-tech {
+    font-size: 13px;
+    color: var(--primary);
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+
+/* Botón de proyecto */
+
+.project-open-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    background: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 7px;
+
+    color: var(--background);
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.project-open-btn:hover {
+    background: transparent;
+    color: var(--primary);
+}
+
+
+/* =========================================
+   VISTA INDIVIDUAL DEL PROYECTO
+========================================= */
+
+.project-view {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+}
+
+.project-view[hidden] {
+    display: none !important;
+}
+
+.close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+    margin-bottom: 20px;
+
+    background: var(--primary);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+
+    color: var(--background);
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    background: transparent;
+    color: var(--primary);
+}
+
+.project-content-embed {
+    width: 100%;
+    min-height: 500px;
+
+    overflow: hidden;
+
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+.project-content-embed iframe {
+    display: block;
+    width: 100%;
+    height: 650px;
+    border: none;
+}
+
+
+/* =========================================
+   LABORATORIOS
+========================================= */
+
+.labs {
+    justify-content: flex-start;
+}
+
+.labs-content {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.labs-content h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.labs-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.labs-grid {
+    width: 100%;
+    max-width: 1000px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.lab-card {
+    padding: 30px 20px;
+
+    background: var(--background-card);
+    border: 1px solid rgba(0, 171, 240, 0.2);
+    border-radius: 12px;
+
+    text-align: center;
+    transition: 0.3s;
+}
+
+.lab-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+}
+
+.lab-card > i {
+    font-size: 40px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.lab-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.lab-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   RESPONSIVE: TABLETS
+========================================= */
+
 @media (max-width: 991px) {
+
+    .header {
+        padding: 18px 5%;
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .navbar a {
+        font-size: 15px;
+    }
+
+    .home,
+    .about,
+    .projects,
+    .labs {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
     .home {
+        gap: 30px;
+    }
+
+    .home-image {
+        width: 280px;
+        height: 280px;
+    }
+
+    .home-content {
+        width: 55%;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .labs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE: MÓVILES
+========================================= */
+
+@media (max-width: 650px) {
+
+    .header {
+        position: sticky;
         flex-direction: column;
+        gap: 15px;
+
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .navbar {
+        width: 100%;
         justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+
+    .home,
+    .about,
+    .projects,
+    .labs {
+        padding: 45px 6%;
+        min-height: 100vh;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .home-content {
+        width: 100%;
         text-align: center;
     }
 
-    .home>div:nth-child(2) {
-        margin-top: 30px;
+    .home-content h1 {
+        font-size: 36px;
     }
 
-    .home-content,
-    .about-content,
-    .projects-content,
-    .shop-content {
-        width: 100%;
+    .home-content h3 {
+        font-size: 25px;
+    }
+
+    .home-content p {
+        font-size: 15px;
+    }
+
+    .home-image {
+        width: 220px;
+        height: 220px;
     }
 
     .btn-box {
         width: 100%;
-        flex-direction: column;
         height: auto;
+        flex-direction: column;
     }
 
     .btn-box a {
-        width: 100%;
-        margin-bottom: 15px;
+        min-height: 48px;
     }
 
-    .btn-box a:last-child {
-        margin-bottom: 0;
+    .about-content h2 {
+        font-size: 31px;
     }
-}
-@media (max-width: 600px) {
+
+    .about-content h3 {
+        font-size: 22px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+    }
+
     .projects-grid {
         grid-template-columns: 1fr;
-        /* 1 columna en pantallas pequeñas */
+        gap: 20px;
     }
+
+    .labs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-content h2,
+    .labs-content h2 {
+        font-size: 30px;
+    }
+
+    .home-sci {
+        position: static;
+        margin: 20px auto 30px;
+    }
+
+    .project-content-embed iframe {
+        height: 550px;
+    }
+
 }
-/* Fin del archivo style.css */
+
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================
+   REDES SOCIALES: ESTADO COMPACTO
+========================================= */
+
+/* Transición de los iconos */
+.home-sci {
+    transition:
+        width 0.4s ease,
+        left 0.4s ease,
+        bottom 0.4s ease,
+        opacity 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Estado compacto al salir de Inicio */
+.home-sci.social-compact {
+    position: fixed;
+
+    left: auto;
+    right: 20px;
+    bottom: 50%;
+
+    transform: translateY(50%);
+
+    width: 42px;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    opacity: 0.75;
+}
+
+/* Iconos pequeños */
+.home-sci.social-compact a {
+    width: 34px;
+    height: 34px;
+
+    font-size: 17px;
+
+    background: rgba(8, 27, 41, 0.95);
+}
+
+/* Recuperar tamaño al volver a Inicio */
+.home-sci:not(.social-compact) {
+    left: 10%;
+    right: auto;
+    bottom: 40px;
+
+    transform: none;
+}
+
+/* Al pasar el ratón */
+.home-sci.social-compact:hover {
+    opacity: 1;
+}
+
+/* Móviles: barra compacta en el pie */
+@media (max-width: 650px) {
+
+    .home-sci.social-compact {
+        position: fixed;
+
+        left: 50%;
+        right: auto;
+        bottom: 15px;
+
+        transform: translateX(-50%);
+
+        width: auto;
+
+        flex-direction: row;
+        gap: 15px;
+
+        padding: 8px 14px;
+
+        background: rgba(8, 27, 41, 0.95);
+        border: 1px solid rgba(0, 171, 240, 0.3);
+        border-radius: 30px;
+    }
+
+}

@@ -1,146 +1,506 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Portfolio profesional de Fernando Arana. Desarrollo Full Stack, programación y ciberseguridad.">
+
+    <meta name="author" content="Fernando Arana">
+
+    <title>Fernando Arana | Portfolio</title>
+
     <link rel="stylesheet" href="./style/style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <!-- CRÍTICO: Integración de Font Awesome para los iconos en About Me -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJd/rB09X9S41ZJ/zVv1xJ/FzKkC5hYmX9I9y6A6Jg/t8yK5fP9x3uR6zQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <title>Fernando Arana</title>
+
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
 </head>
 
 <body>
 
+    <!-- HEADER -->
     <header class="header">
-        <a href="#" class="logo">Fernando A.</a>
-        <nav class="navbar">
-            <a href="#" data-target="seccion-inicio" class="active">Inicio</a>
-            <a href="#" data-target="seccion-sobremi">Sobre Mi</a>
-            <a href="#" data-target="seccion-proyectos">Proyectos</a>
-            <a href="#" data-target="seccion-Laboratorios">Laboratorios</a>
+
+        <a href="#inicio" class="logo" data-target="seccion-inicio">
+            Fernando A.
+        </a>
+
+        <nav class="navbar" aria-label="Navegación principal">
+
+            <a href="#inicio"
+                data-target="seccion-inicio"
+                class="active"
+                aria-current="page">
+                Inicio
+            </a>
+
+            <a href="#sobre-mi" data-target="seccion-sobremi">
+                Sobre mí
+            </a>
+
+            <a href="#proyectos" data-target="seccion-proyectos">
+                Proyectos
+            </a>
+
+            <a href="#laboratorios" data-target="section-labs">
+                Laboratorios
+            </a>
+
         </nav>
+
     </header>
 
-    <div class="home-sci">
-        <a href="https://www.facebook.com/Wtafacka/"><i class='bx bxl-facebook'></i></a>
-        <a href="https://www.instagram.com/feraf.1/"><i class='bx bxl-instagram'></i></a>
-        <a href="https://www.linkedin.com/in/fernandofjaf/"><i class='bx bxl-linkedin'></i></a>
+
+    <!-- REDES SOCIALES -->
+    <div class="home-sci" aria-label="Redes sociales">
+
+        <a href="https://www.facebook.com/Wtafacka/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook">
+            <i class="bx bxl-facebook"></i>
+        </a>
+
+        <a href="https://www.instagram.com/feraf.1/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram">
+            <i class="bx bxl-instagram"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/fernandofjaf/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn">
+            <i class="bx bxl-linkedin"></i>
+        </a>
+
     </div>
 
-    <div class="main-content-container">
 
-        <section class="home active-section" id="seccion-inicio">
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content-container">
+
+
+        <!-- ================= HOME ================= -->
+
+        <section class="home active-section"
+            id="seccion-inicio"
+            aria-labelledby="home-title">
+
             <div class="home-content">
-                <h1>Hola, Soy Fernando Arana.</h1>
-                <h3>Desarrollador FullStack</h3>
-                <p>Estudiante autodidacta y Full-Stack Dev. Especializado en arquitectura SPA y la protección de datos.
-                    Fanático de la lógica, obsesionado con la Ciberseguridad. Santiago, Chile.</p>
+
+                <h1 id="home-title">
+                    Hola, soy Fernando Arana.
+                </h1>
+
+                <h3>
+                    Desarrollador Full Stack
+                </h3>
+
+                <p>
+                    Estudiante autodidacta y desarrollador web en formación,
+                    especializado en tecnologías web y arquitectura de
+                    aplicaciones. Apasionado por la programación, Linux
+                    y la ciberseguridad.
+
+                    Santiago, Chile.
+                </p>
+
                 <div class="btn-box">
-                    <a href="/assets/documents/cv-fernando.docs">Descarga CV</a>
-                    <a href="https://www.linkedin.com/in/fernandofjaf/">Contactame </a>
+
+                    <!-- Actualiza la ruta si tu CV tiene otro nombre -->
+                    <a href="./assets/documents/cv-fernando.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Descargar CV
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/fernandofjaf/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Contactarme
+                    </a>
+
                 </div>
+
             </div>
-            <div>
-                <img src="./assets/img/fernando.jpg" class="img-fluid" alt="Foto de Fernando Arana con halo azul">
+
+
+            <div class="home-image">
+
+                <img src="./assets/img/fernando.jpg"
+                    alt="Fotografía de Fernando Arana">
+
             </div>
+
         </section>
 
-        <!-- SECCIÓN SOBRE MÍ CON ESTRUCTURA POR BLOQUES PARA EL EFECTO SCROLL -->
-        <section class="about hidden-section" id="seccion-sobremi">
+
+
+        <!-- ================= SOBRE MÍ ================= -->
+
+        <section class="about hidden-section"
+            id="seccion-sobremi"
+            aria-labelledby="about-title">
+
             <div class="about-content">
 
-                <!-- Bloque 1: Presentación -->
-                <div class="about-section-block" id="block-1">
-                    <h2> Sobre Mí: Fernando Arana</h2>
-                    <p>Soy <strong>Fernando José Arana Figueredo</strong>, un desarrollador web en formación de 28 años
-                        con una intensa pasión por la <strong>Ciberseguridad</strong>. A los 27 decidí dedicarme de
-                        lleno a la tecnología, lo que se traduce en un riguroso régimen de estudio autodidacta,
-                        dedicando entre 10 y 12 horas diarias para construir una carrera sólida en el mundo del
-                        software.</p>
-                </div>
+                <div class="about-section-block">
 
-                <!-- Bloque 2: Stack y Proyectos -->
-                <div class="about-section-block" id="block-2">
-                    <h3><i class="fas fa-code fa-fw"></i> Stack y Proyectos Clave</h3>
-                    <p>Me especializo en el stack <strong>MERN (MongoDB, Express, React, Node.js)</strong> y mis
-                        fundamentos se basan en el dominio de HTML, CSS, y JavaScript.</p>
-                    <p>Refuerzo constantemente mis conocimientos a través de la práctica, desarrollando proyectos
-                        propios como mi sitio <strong>derlacstore.com</strong>, donde exploro la automatización y aplico
-                        prácticas reales de desarrollo full-stack.</p>
-                </div>
+                    <h2 id="about-title">
+                        Sobre mí: Fernando Arana
+                    </h2>
 
-                <!-- Bloque 3: Ciberseguridad -->
-                <div class="about-section-block" id="block-3">
-                    <h3><i class="fas fa-shield-alt fa-fw"></i> Enfoque en Ciberseguridad</h3>
-                    <p>Mi camino hacia la Ciberseguridad es una prioridad. Como base para avanzar hacia el
-                        <strong>pentesting</strong> y la <strong>seguridad ofensiva</strong>, he profundizado en el
-                        manejo de <strong>Linux</strong>, la <strong>terminal Bash</strong>, y en la administración de
-                        permisos y sistemas.
+                    <p>
+                        Soy <strong>Fernando José Arana Figueredo</strong>,
+                        desarrollador web en formación con una fuerte
+                        orientación hacia la tecnología y la ciberseguridad.
+
+                        Mi objetivo es construir una carrera profesional
+                        en el sector tecnológico mediante el aprendizaje
+                        constante, la práctica y el desarrollo de proyectos
+                        reales.
                     </p>
-                    <p>Mi objetivo es convertirme en un <strong>Full-Stack Developer</strong> experto y, posteriormente,
-                        especializarme en Ciberseguridad, combinando mis habilidades de desarrollo con un profundo
-                        conocimiento de análisis y protección de sistemas. Creo en el aprendizaje constante y en
-                        construir proyectos reales que hablen por mi dedicación.</p>
+
+                </div>
+
+
+                <div class="about-section-block">
+
+                    <h3>
+                        <i class="fas fa-code fa-fw"></i>
+                        Stack y desarrollo
+                    </h3>
+
+                    <p>
+                        Mis fundamentos de desarrollo están basados en
+                        <strong>HTML, CSS y JavaScript</strong>.
+
+                        También estoy orientando mi aprendizaje hacia
+                        tecnologías del ecosistema
+                        <strong>MERN: MongoDB, Express, React y Node.js</strong>.
+                    </p>
+
+                    <p>
+                        Desarrollo proyectos personales para fortalecer
+                        mis conocimientos de programación, interfaces
+                        web, automatización y arquitectura de aplicaciones.
+                    </p>
+
+                </div>
+
+
+                <div class="about-section-block">
+
+                    <h3>
+                        <i class="fas fa-shield-alt fa-fw"></i>
+                        Enfoque en ciberseguridad
+                    </h3>
+
+                    <p>
+                        Mi interés principal es especializarme en
+                        <strong>ciberseguridad</strong>, particularmente
+                        en seguridad ofensiva, pentesting y análisis
+                        de vulnerabilidades.
+                    </p>
+
+                    <p>
+                        Actualmente estoy fortaleciendo mis conocimientos
+                        en <strong>Linux, Bash, redes informáticas,
+                        Python y herramientas de seguridad</strong>.
+                    </p>
+
+                    <p>
+                        Mi objetivo es combinar el desarrollo de software
+                        con la seguridad informática para comprender,
+                        construir y proteger sistemas tecnológicos.
+                    </p>
+
                 </div>
 
             </div>
-            <!-- Divs vacíos para mantener la estructura de diseño -->
-            <div></div>
-            <div></div>
+
         </section>
 
-        <section class="projects hidden-section" id="seccion-proyectos">
+
+
+        <!-- ================= PROYECTOS ================= -->
+
+        <section class="projects hidden-section"
+            id="seccion-proyectos"
+            aria-labelledby="projects-title">
+
             <div class="projects-content">
-                <h2>🛠️ Proyectos</h2>
-                <p>Lista de mis últimos trabajos y desarrollos.</p>
+
+                <h2 id="projects-title">
+                    <i class="fas fa-laptop-code"></i>
+                    Proyectos
+                </h2>
+
+                <p>
+                    Una colección de proyectos personales y desarrollos
+                    realizados durante mi formación tecnológica.
+                </p>
+
             </div>
 
-            <!-- Contenedor principal de la grilla de proyectos -->
-            <section class="projects-grid" id="projects-grid">
-                <div class="project-card" onclick="abrirCalculadora()">Calculadora</div>
-                <div class="project-card">PROYECTO 2</div>
-                <div class="project-card">PROYECTO 3</div>
-                <div class="project-card">PROYECTO 4</div>
-                <div class="project-card">PROYECTO 5</div>
-                <div class="project-card">PROYECTO 6</div>
-            </section>
 
-            <!-- INICIO: VISTA DEL PROYECTO INDIVIDUAL (Oculta por defecto) -->
-            <!-- CRÍTICO: Se corrigió el ID para que coincida con el JS (de 'pro' a 'projects-grid') -->
-            <div id="project-view" style="display: none;">
+            <!-- GRILLA DE PROYECTOS -->
 
-                <!-- BOTÓN DE CERRAR/VOLVER -->
-                <!-- Este botón llama a la nueva función de JavaScript para cerrar la vista del proyecto y mostrar la grilla. -->
-                <button id="close-project" onclick="cerrarProyecto()" class="close-btn">
-                    <i class='bx bx-arrow-back'></i> Volver a la Grilla de Proyectos
+            <div class="projects-grid" id="projects-grid">
+
+
+                <!-- PROYECTO 1 -->
+
+                <article class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+
+                    <h3>Calculadora</h3>
+
+                    <p>
+                        Aplicación de calculadora desarrollada con
+                        tecnologías web.
+                    </p>
+
+                    <span class="project-tech">
+                        HTML · CSS · JavaScript
+                    </span>
+
+                    <button class="project-open-btn"
+                        type="button"
+                        data-project-src="./projects/calculadora/calculadora.html">
+
+                        Ver proyecto
+                        <i class="bx bx-right-arrow-alt"></i>
+
+                    </button>
+
+                </article>
+
+
+                <!-- PROYECTO 2 -->
+
+                <article class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+
+                    <h3>Proyecto 2</h3>
+
+                    <p>
+                        Próximamente se publicará un nuevo desarrollo.
+                    </p>
+
+                    <span class="project-tech">
+                        En preparación
+                    </span>
+
+                </article>
+
+
+                <!-- PROYECTO 3 -->
+
+                <article class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+
+                    <h3>Proyecto 3</h3>
+
+                    <p>
+                        Próximamente se publicará un nuevo desarrollo.
+                    </p>
+
+                    <span class="project-tech">
+                        En preparación
+                    </span>
+
+                </article>
+
+
+                <!-- PROYECTO 4 -->
+
+                <article class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+
+                    <h3>Proyecto 4</h3>
+
+                    <p>
+                        Próximamente se publicará un nuevo desarrollo.
+                    </p>
+
+                    <span class="project-tech">
+                        En preparación
+                    </span>
+
+                </article>
+
+
+                <!-- PROYECTO 5 -->
+
+                <article class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+
+                    <h3>Proyecto 5</h3>
+
+                    <p>
+                        Próximamente se publicará un nuevo desarrollo.
+                    </p>
+
+                    <span class="project-tech">
+                        En preparación
+                    </span>
+
+                </article>
+
+
+                <!-- PROYECTO 6 -->
+
+                <article class="project-card">
+
+                    <div class="project-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+
+                    <h3>Proyecto 6</h3>
+
+                    <p>
+                        Próximamente se publicará un nuevo desarrollo.
+                    </p>
+
+                    <span class="project-tech">
+                        En preparación
+                    </span>
+
+                </article>
+
+            </div>
+
+
+            <!-- VISTA INDIVIDUAL DEL PROYECTO -->
+
+            <div class="project-view"
+                id="project-view"
+                aria-label="Vista del proyecto"
+                hidden>
+
+                <button id="close-project"
+                    class="close-btn"
+                    type="button">
+
+                    <i class="bx bx-arrow-back"></i>
+                    Volver a los proyectos
+
                 </button>
 
-                <!-- Contenedor donde se insertará el IFRAME con el proyecto (ej. la calculadora) -->
-                <div id="project-content" class="project-content-embed">
-                    <!-- Aquí se carga el contenido del iframe dinámicamente -->
+                <div class="project-content-embed"
+                    id="project-content">
+
                 </div>
 
             </div>
-            <!-- FIN: VISTA DEL PROYECTO INDIVIDUAL -->
 
-            <div></div>
         </section>
 
-        <section class="labs-hidden-section" id="section-labs">
+
+
+        <!-- ================= LABORATORIOS ================= -->
+
+        <section class="labs hidden-section"
+            id="section-labs"
+            aria-labelledby="labs-title">
+
             <div class="labs-content">
-                <h2>🕵‍♂️x Laboratorios</h2>
-                <p>Aquí encontrarás productos digitales y cursos.</p>
+
+                <h2 id="labs-title">
+                    <i class="fas fa-user-secret"></i>
+                    Laboratorios de Ciberseguridad
+                </h2>
+
+                <p>
+                    Espacio dedicado a documentar prácticas,
+                    laboratorios técnicos, análisis y ejercicios
+                    de seguridad informática.
+                </p>
+
             </div>
-            <div></div>
+
+
+            <div class="labs-grid">
+
+                <article class="lab-card">
+
+                    <i class="fas fa-network-wired"></i>
+
+                    <h3>Redes</h3>
+
+                    <p>
+                        Análisis de tráfico, protocolos y
+                        fundamentos de redes informáticas.
+                    </p>
+
+                </article>
+
+
+                <article class="lab-card">
+
+                    <i class="fab fa-linux"></i>
+
+                    <h3>Linux</h3>
+
+                    <p>
+                        Administración de sistemas, terminal
+                        Bash y herramientas de Linux.
+                    </p>
+
+                </article>
+
+
+                <article class="lab-card">
+
+                    <i class="fas fa-user-secret"></i>
+
+                    <h3>Pentesting</h3>
+
+                    <p>
+                        Prácticas controladas de seguridad
+                        ofensiva y análisis de vulnerabilidades.
+                    </p>
+
+                </article>
+
+            </div>
+
         </section>
 
-    </div>
 
+    </main>
+
+
+    <!-- JAVASCRIPT -->
     <script src="./js/script.js" defer></script>
-</body>
 
+</body>
 </html>
