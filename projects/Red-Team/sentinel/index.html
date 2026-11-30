@@ -1,0 +1,1199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Sentinel - Python network reconnaissance framework.">
+
+    <title>Sentinel | Network Reconnaissance</title>
+
+    <style>
+
+        /* =====================================
+           CONFIGURACIÓN GENERAL
+        ===================================== */
+
+        :root {
+            color-scheme: dark;
+
+            --bg: #081b29;
+            --panel: #102b3d;
+            --cyan: #00abf0;
+            --text: #ededed;
+            --muted: #b8c7d1;
+            --line: #204457;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 15px/1.55 system-ui, sans-serif;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* =====================================
+           CONTENEDOR PRINCIPAL
+        ===================================== */
+
+        .shell {
+            width: 100%;
+            max-width: 1240px;
+            margin: auto;
+            padding: 22px;
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .top strong,
+        .eyebrow {
+            font: 700 12px/1.5 ui-monospace, monospace;
+            color: var(--cyan);
+            letter-spacing: 1.4px;
+        }
+
+        .embedded .top {
+            display: none;
+        }
+
+        .embedded .shell {
+            padding: 4px 0 8px;
+        }
+
+        /* =====================================
+           SISTEMA DE VISTAS ESTABLES
+        ===================================== */
+
+        .project-stage {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+        }
+
+        /*
+           La presentación conserva su espacio
+           incluso cuando se muestra la arquitectura.
+        */
+
+        .project-stage.architecture-active .overview {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* =====================================
+           PRESENTACIÓN
+        ===================================== */
+
+        .hero {
+            display: grid;
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(0, 1.2fr);
+
+            gap: 20px;
+            align-items: start;
+        }
+
+        h1 {
+            font: 800 clamp(32px, 4vw, 44px)/1.1
+                system-ui, sans-serif;
+
+            letter-spacing: 2px;
+            margin: 5px 0;
+        }
+
+        h1 span,
+        h2 {
+            color: var(--cyan);
+        }
+
+        h2 {
+            font-size: 18px;
+            margin: 0 0 8px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--cyan);
+            margin: 0 0 8px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 0 0 8px;
+            color: var(--muted);
+        }
+
+        /* =====================================
+           ETIQUETAS Y BOTONES
+        ===================================== */
+
+        .tags,
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin: 9px 0;
+        }
+
+        .tag {
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            padding: 3px 7px;
+            font: 12px ui-monospace, monospace;
+            color: var(--cyan);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            border: 1px solid var(--cyan);
+            background: transparent;
+            color: var(--cyan);
+
+            border-radius: 7px;
+            padding: 7px 12px;
+
+            font: 600 13px system-ui, sans-serif;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s,
+                color 0.2s,
+                opacity 0.2s;
+        }
+
+        .btn.primary {
+            background: var(--cyan);
+            color: var(--bg);
+        }
+
+        .btn:hover {
+            filter: brightness(1.15);
+            text-decoration: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .btn:focus-visible,
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        /* =====================================
+           TERMINAL INTERACTIVA
+        ===================================== */
+
+        .terminal {
+            width: 100%;
+            min-width: 0;
+
+            border: 1px solid var(--line);
+            border-radius: 9px;
+
+            background: #030b12;
+            overflow: hidden;
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            padding: 8px 12px;
+
+            background: var(--panel);
+            font: 12px ui-monospace, monospace;
+            color: var(--muted);
+        }
+
+        .dot {
+            flex-shrink: 0;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ff6058;
+        }
+
+        .dot:nth-child(2) {
+            background: #ffbd44;
+        }
+
+        .dot:nth-child(3) {
+            background: #36ca70;
+        }
+
+        .bar span:last-child {
+            margin-left: auto;
+        }
+
+        .console {
+            padding: 12px;
+        }
+
+        .label {
+            font: 12px ui-monospace, monospace;
+            color: var(--muted);
+        }
+
+        .target {
+            color: var(--cyan);
+            font: 700 15px ui-monospace, monospace;
+            margin: 4px 0 10px;
+        }
+
+        .terminal .actions {
+            min-height: 34px;
+        }
+
+        /* =====================================
+           TERMINAL DE ALTURA FIJA
+        ===================================== */
+
+        .output {
+            display: block;
+            width: 100%;
+
+            height: 210px;
+            min-height: 210px;
+            max-height: 210px;
+
+            margin: 8px 0 0;
+            padding: 10px;
+
+            border: 1px solid #173044;
+            border-radius: 6px;
+
+            color: #80e5a8;
+            background: #030b12;
+
+            font: 12px/1.5 ui-monospace, monospace;
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+
+            overflow-x: hidden;
+            overflow-y: auto;
+
+            scrollbar-gutter: stable;
+
+            resize: none;
+            transition: none;
+            animation: none;
+        }
+
+        .note {
+            font-size: 11px;
+            line-height: 1.5;
+            margin: 6px 0 0;
+        }
+
+        /* =====================================
+           CARACTERÍSTICAS
+        ===================================== */
+
+        .features {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .feature {
+            min-width: 0;
+
+            border: 1px solid var(--line);
+            border-radius: 7px;
+
+            background: var(--panel);
+            padding: 9px 11px;
+        }
+
+        .feature strong {
+            display: block;
+            color: var(--cyan);
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .feature p {
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* =====================================
+           ARQUITECTURA TÉCNICA
+
+           Utiliza exactamente el espacio de
+           la presentación, sin aumentar la
+           altura del documento.
+        ===================================== */
+
+        .architecture-panel {
+            position: absolute;
+            inset: 0;
+
+            min-width: 0;
+
+            padding: 16px;
+
+            border: 1px solid var(--line);
+            border-radius: 9px;
+
+            background: var(--panel);
+
+            overflow: auto;
+        }
+
+        .architecture-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+
+            border-bottom: 1px solid var(--line);
+        }
+
+        .architecture-heading h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .architecture-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr)
+                minmax(0, 1fr);
+
+            gap: 16px;
+            align-items: start;
+        }
+
+        .architecture-tree {
+            margin: 0;
+            padding: 12px;
+
+            border: 1px solid var(--line);
+            border-radius: 7px;
+
+            background: #030b12;
+            color: #80e5a8;
+
+            font: 12px/1.35 ui-monospace, monospace;
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .architecture-description {
+            display: grid;
+            gap: 8px;
+        }
+
+        .architecture-module {
+            padding: 9px 12px;
+
+            border: 1px solid var(--line);
+            border-radius: 7px;
+
+            background: var(--bg);
+        }
+
+        .architecture-module strong {
+            display: block;
+            color: var(--cyan);
+            font: 600 13px ui-monospace, monospace;
+            margin-bottom: 4px;
+        }
+
+        .architecture-module p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* =====================================
+           BOTÓN PARA CAMBIAR DE VISTA
+        ===================================== */
+
+        .architecture-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            width: 100%;
+            height: 38px;
+
+            margin-top: 10px;
+            padding: 8px 12px;
+
+            border: 1px solid var(--line);
+            border-radius: 8px;
+
+            background: transparent;
+            color: var(--cyan);
+
+            font: 600 13px system-ui, sans-serif;
+
+            cursor: pointer;
+
+            transition:
+                background 0.2s,
+                border-color 0.2s;
+        }
+
+        .architecture-toggle:hover {
+            background: var(--panel);
+            border-color: var(--cyan);
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        footer {
+            font-size: 11px;
+            color: var(--muted);
+
+            border-top: 1px solid var(--line);
+
+            margin-top: 10px;
+            padding-top: 8px;
+        }
+
+        /* =====================================
+           PANTALLAS ANCHAS
+        ===================================== */
+
+        @media (min-width: 1000px) {
+
+            .features {
+                grid-template-columns:
+                    repeat(6, minmax(0, 1fr));
+            }
+
+        }
+
+        /* =====================================
+           PANTALLAS MEDIANAS
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .output {
+                height: 250px;
+                min-height: 250px;
+                max-height: 250px;
+            }
+
+        }
+
+        /* =====================================
+           RESPONSIVE: MÓVILES
+        ===================================== */
+
+        @media (max-width: 740px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .features {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .architecture-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .architecture-panel {
+                padding: 12px;
+            }
+
+            .shell {
+                padding: 15px;
+            }
+
+            .embedded .shell {
+                padding: 4px 0 8px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .console {
+                padding: 10px;
+            }
+
+            .output {
+                height: 280px;
+                min-height: 280px;
+                max-height: 280px;
+                font-size: 11px;
+            }
+
+        }
+
+        /* =====================================
+           ACCESIBILIDAD
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="shell" data-embed-content>
+
+        <header class="top">
+
+            <strong>SENTINEL / PROJECT</strong>
+
+            <a href="../../../index.html">
+                ← Back to portfolio
+            </a>
+
+        </header>
+
+        <main>
+
+            <div class="project-stage" id="project-stage">
+
+                <!-- =================================
+                     VISTA PRINCIPAL
+                ================================== -->
+
+                <div class="overview" id="overview">
+
+                    <div class="hero">
+
+                        <section aria-labelledby="title">
+
+                            <div class="eyebrow">
+                                OFFENSIVE SECURITY / OPEN SOURCE
+                            </div>
+
+                            <h1 id="title">
+                                SENTINEL<span>.</span>
+                            </h1>
+
+                            <p class="subtitle">
+                                Network Reconnaissance Framework
+                            </p>
+
+                            <p>
+                                I developed Sentinel as a Python project
+                                for network discovery, port scanning,
+                                service identification and structured
+                                reporting in authorized environments.
+                            </p>
+
+                            <div class="tags">
+
+                                <span class="tag">v1.0.0</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">CLI</span>
+                                <span class="tag">Networking</span>
+
+                            </div>
+
+                            <div class="actions">
+
+                                <a class="btn primary"
+                                    href="https://github.com/WFA08/Fernando-Arana/tree/main/projects/Red-Team/sentinel"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Source code ↗
+
+                                </a>
+
+                                <a class="btn"
+                                    href="https://github.com/WFA08/Fernando-Arana/blob/main/projects/Red-Team/sentinel/README.md"
+                                    target="_blank"
+                                    rel="noopener noreferrer">
+
+                                    Documentation ↗
+
+                                </a>
+
+                            </div>
+
+                            <p class="note">
+                                Developed by Fernando Arana ·
+                                Cybersecurity Engineering, IACC.
+                            </p>
+
+                        </section>
+
+                        <!-- TERMINAL -->
+
+                        <section class="terminal"
+                            aria-label="Interactive Sentinel simulation">
+
+                            <div class="bar">
+
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+
+                                <span>sentinel — demo</span>
+
+                            </div>
+
+                            <div class="console">
+
+                                <div class="label">
+                                    SIMULATED TARGET · RFC 5737
+                                </div>
+
+                                <div class="target">
+                                    192.0.2.10
+                                </div>
+
+                                <div class="actions">
+
+                                    <button type="button"
+                                        class="btn primary"
+                                        id="run">
+
+                                        ▶ Run simulation
+
+                                    </button>
+
+                                    <button type="button"
+                                        class="btn"
+                                        id="reset">
+
+                                        Reset
+
+                                    </button>
+
+                                </div>
+
+                                <pre class="output" id="output"
+                                    role="status"
+                                    aria-live="polite">sentinel@demo:~$
+[*] Ready. Select Run simulation.</pre>
+
+                                <p class="note">
+                                    Illustrative results only.
+                                    No network requests or real scans
+                                    are performed.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- CARACTERÍSTICAS -->
+
+                    <div class="features"
+                        aria-label="Project capabilities">
+
+                        <div class="feature">
+
+                            <strong>01 / Discovery</strong>
+
+                            <p>
+                                Host discovery and network reconnaissance.
+                            </p>
+
+                        </div>
+
+                        <div class="feature">
+
+                            <strong>02 / Port scanning</strong>
+
+                            <p>
+                                Network port enumeration.
+                            </p>
+
+                        </div>
+
+                        <div class="feature">
+
+                            <strong>03 / Services</strong>
+
+                            <p>
+                                Service identification.
+                            </p>
+
+                        </div>
+
+                        <div class="feature">
+
+                            <strong>04 / Reports</strong>
+
+                            <p>
+                                JSON and HTML output.
+                            </p>
+
+                        </div>
+
+                        <div class="feature">
+
+                            <strong>05 / Architecture</strong>
+
+                            <p>
+                                Modular Python components.
+                            </p>
+
+                        </div>
+
+                        <div class="feature">
+
+                            <strong>06 / Testing</strong>
+
+                            <p>
+                                Unit test suite.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- =================================
+                     VISTA DE ARQUITECTURA TÉCNICA
+                ================================== -->
+
+                <section class="architecture-panel"
+                    id="architecture-panel"
+                    aria-labelledby="architecture-title"
+                    hidden>
+
+                    <div class="architecture-heading">
+
+                        <div>
+
+                            <div class="eyebrow">
+                                SENTINEL / SYSTEM DESIGN
+                            </div>
+
+                            <h2 id="architecture-title">
+                                Technical architecture
+                            </h2>
+
+                        </div>
+
+                        <a class="btn"
+                            href="https://github.com/WFA08/Fernando-Arana/blob/main/projects/Red-Team/sentinel/docs/ARCHITECTURE.md"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Full documentation ↗
+
+                        </a>
+
+                    </div>
+
+                    <div class="architecture-grid">
+
+                        <!-- ESTRUCTURA DEL PROYECTO -->
+
+                        <pre class="architecture-tree">sentinel/
+├── core/
+│   ├── discovery.py
+│   ├── scanner.py
+│   ├── services.py
+│   └── validator.py
+├── utils/
+│   ├── exporter.py
+│   └── interface.py
+├── templates/
+│   └── report.css
+├── tests/
+├── docs/
+│   └── ARCHITECTURE.md
+├── sentinel.py
+├── requirements.txt
+├── README.md
+└── LICENSE</pre>
+
+                        <!-- DESCRIPCIÓN DE MÓDULOS -->
+
+                        <div class="architecture-description">
+
+                            <div class="architecture-module">
+
+                                <strong>core/</strong>
+
+                                <p>
+                                    Network discovery, scanning,
+                                    service identification and validation.
+                                </p>
+
+                            </div>
+
+                            <div class="architecture-module">
+
+                                <strong>utils/</strong>
+
+                                <p>
+                                    Command-line interface and
+                                    report export utilities.
+                                </p>
+
+                            </div>
+
+                            <div class="architecture-module">
+
+                                <strong>templates/</strong>
+
+                                <p>
+                                    Stylesheets for generated
+                                    HTML security reports.
+                                </p>
+
+                            </div>
+
+                            <div class="architecture-module">
+
+                                <strong>tests/</strong>
+
+                                <p>
+                                    Unit tests for the framework
+                                    and its individual components.
+                                </p>
+
+                            </div>
+
+                            <div class="architecture-module">
+
+                                <strong>sentinel.py</strong>
+
+                                <p>
+                                    Main entry point of the
+                                    reconnaissance framework.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- =====================================
+                 CAMBIO DE VISTA SIN REDIMENSIONAR
+            ====================================== -->
+
+            <button type="button"
+                class="architecture-toggle"
+                id="architecture-toggle"
+                aria-controls="architecture-panel"
+                aria-expanded="false">
+
+                <span id="architecture-label">
+                    Technical architecture
+                </span>
+
+                <span id="architecture-icon"
+                    aria-hidden="true">→</span>
+
+            </button>
+
+        </main>
+
+        <footer>
+
+            © 2026 Fernando Arana ·
+            For educational use and authorized
+            security assessments only.
+
+        </footer>
+
+    </div>
+
+    <script>
+
+        /* =====================================
+           ACTIVAR MODO INTEGRADO
+        ===================================== */
+
+        if (
+            new URLSearchParams(location.search)
+                .get('embed') === '1'
+        ) {
+            document.body.classList.add('embedded');
+        }
+
+        /* =====================================
+           ELEMENTOS DE LA SIMULACIÓN
+        ===================================== */
+
+        const run = document.getElementById('run');
+
+        const reset = document.getElementById('reset');
+
+        const output = document.getElementById('output');
+
+        const initial =
+            'sentinel@demo:~$\n' +
+            '[*] Ready. Select Run simulation.';
+
+        const lines = [
+
+            '[+] Initializing simulated environment...',
+
+            '[+] Demo host available: 192.0.2.10',
+
+            '[*] Illustrative TCP results:',
+
+            'PORT      STATE    SERVICE',
+
+            '22/tcp    open     SSH',
+
+            '80/tcp    open     HTTP',
+
+            '443/tcp   open     HTTPS',
+
+            '[+] Simulation complete. 3 sample ports.'
+
+        ];
+
+        let timer = null;
+
+        /* =====================================
+           DETENER SIMULACIÓN
+        ===================================== */
+
+        function stop() {
+
+            if (timer !== null) {
+                clearInterval(timer);
+            }
+
+            timer = null;
+            run.disabled = false;
+
+        }
+
+        /* =====================================
+           EJECUTAR SIMULACIÓN
+        ===================================== */
+
+        run.addEventListener('click', () => {
+
+            stop();
+
+            run.disabled = true;
+
+            output.textContent =
+                'sentinel@demo:~$ run simulation';
+
+            output.scrollTop = 0;
+
+            let index = 0;
+
+            timer = setInterval(() => {
+
+                output.textContent +=
+                    '\n' + lines[index++];
+
+                if (index === lines.length) {
+                    stop();
+                }
+
+            }, 170);
+
+        });
+
+        /* =====================================
+           REINICIAR SIMULACIÓN
+        ===================================== */
+
+        reset.addEventListener('click', () => {
+
+            stop();
+
+            output.textContent = initial;
+
+            output.scrollTop = 0;
+
+        });
+
+        /* =====================================
+           SISTEMA DE VISTAS INTERNAS
+        ===================================== */
+
+        const stage = document.getElementById(
+            'project-stage'
+        );
+
+        const overview = document.getElementById(
+            'overview'
+        );
+
+        const architecturePanel = document.getElementById(
+            'architecture-panel'
+        );
+
+        const architectureToggle = document.getElementById(
+            'architecture-toggle'
+        );
+
+        const architectureLabel = document.getElementById(
+            'architecture-label'
+        );
+
+        const architectureIcon = document.getElementById(
+            'architecture-icon'
+        );
+
+        let architectureOpen = false;
+
+        /* =====================================
+           CAMBIAR VISTA SIN ALTERAR DIMENSIONES
+        ===================================== */
+
+        function setArchitecture(open) {
+
+            architectureOpen = open;
+
+            stage.classList.toggle(
+                'architecture-active',
+                open
+            );
+
+            overview.inert = open;
+
+            overview.setAttribute(
+                'aria-hidden',
+                String(open)
+            );
+
+            architecturePanel.hidden = !open;
+
+            architectureToggle.setAttribute(
+                'aria-expanded',
+                String(open)
+            );
+
+            architectureLabel.textContent = open
+                ? 'Back to Sentinel overview'
+                : 'Technical architecture';
+
+            architectureIcon.textContent = open
+                ? '←'
+                : '→';
+
+            if (open) {
+                architecturePanel.scrollTop = 0;
+            }
+
+        }
+
+        architectureToggle.addEventListener('click', () => {
+
+            setArchitecture(!architectureOpen);
+
+        });
+
+        /* =====================================
+           REGRESAR CON ESCAPE
+        ===================================== */
+
+        document.addEventListener('keydown', event => {
+
+            if (
+                event.key === 'Escape' &&
+                architectureOpen
+            ) {
+
+                setArchitecture(false);
+
+                architectureToggle.focus({
+                    preventScroll: true
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

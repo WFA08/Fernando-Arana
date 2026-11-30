@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -57,16 +58,18 @@
     <!-- REDES SOCIALES -->
     <div class="home-sci" aria-label="Redes sociales">
 
-        <a href="https://www.facebook.com/Wtafacka/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <a href="https://www.facebook.com/Wtafacka/" target="_blank"
+            rel="noopener noreferrer" aria-label="Facebook">
             <i class="bx bxl-facebook"></i>
         </a>
 
-        <a href="https://www.instagram.com/feraf.1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <a href="https://www.instagram.com/feraf.1/" target="_blank"
+            rel="noopener noreferrer" aria-label="Instagram">
             <i class="bx bxl-instagram"></i>
         </a>
 
-        <a href="https://www.linkedin.com/in/fernandofjaf/" target="_blank" rel="noopener noreferrer"
-            aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/fernandofjaf/" target="_blank"
+            rel="noopener noreferrer" aria-label="LinkedIn">
             <i class="bx bxl-linkedin"></i>
         </a>
 
@@ -75,7 +78,6 @@
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="main-content-container">
-
 
         <!-- ================= HOME ================= -->
 
@@ -102,12 +104,13 @@
 
                 <div class="btn-box">
 
-                    <!-- Actualiza la ruta si tu CV tiene otro nombre -->
-                    <a href="./assets/documents/CV/CV Fernando Arana - Junior Penetration Tester.pdf" target="_blank" rel="noopener noreferrer">
+                    <a href="./assets/documents/CV/CV Fernando Arana - Junior Penetration Tester.pdf"
+                        target="_blank" rel="noopener noreferrer">
                         Descargar CV
                     </a>
 
-                    <a href="https://www.linkedin.com/in/fernandofjaf/" target="_blank" rel="noopener noreferrer">
+                    <a href="https://www.linkedin.com/in/fernandofjaf/"
+                        target="_blank" rel="noopener noreferrer">
                         Contactarme
                     </a>
 
@@ -115,15 +118,11 @@
 
             </div>
 
-
             <div class="home-image">
-
                 <img src="./assets/img/fernando.jpg" alt="Fotografía de Fernando Arana">
-
             </div>
 
         </section>
-
 
 
         <!-- ================= SOBRE MÍ ================= -->
@@ -151,7 +150,6 @@
 
                 </div>
 
-
                 <div class="about-section-block">
 
                     <h3>
@@ -175,7 +173,6 @@
                     </p>
 
                 </div>
-
 
                 <div class="about-section-block">
 
@@ -210,7 +207,6 @@
         </section>
 
 
-
         <!-- ================= PROYECTOS ================= -->
 
         <section class="projects hidden-section" id="seccion-proyectos" aria-labelledby="projects-title">
@@ -234,7 +230,6 @@
 
             <div class="projects-grid" id="projects-grid">
 
-
                 <!-- PROYECTO 1 -->
 
                 <article class="project-card">
@@ -255,6 +250,7 @@
                     </span>
 
                     <button class="project-open-btn" type="button"
+                        aria-controls="project-view"
                         data-project-src="./projects/calculadora/calculadora.html">
 
                         Ver proyecto
@@ -265,23 +261,35 @@
                 </article>
 
 
-                <!-- PROYECTO 2 -->
+                <!-- PROYECTO 2 - SENTINEL -->
 
                 <article class="project-card">
 
                     <div class="project-icon">
-                        <i class="fas fa-code"></i>
+                        <i class="fas fa-shield-halved"></i>
                     </div>
 
-                    <h3>Proyecto 2</h3>
+                    <h3>Sentinel v1.0.0</h3>
 
                     <p>
-                        Próximamente se publicará un nuevo desarrollo.
+                        Herramienta de reconocimiento de redes,
+                        escaneo de puertos, identificación de servicios
+                        y generación de informes de seguridad
+                        en entornos autorizados.
                     </p>
 
                     <span class="project-tech">
-                        En preparación
+                        Python · Networking · Offensive Security
                     </span>
+
+                    <button class="project-open-btn" type="button"
+                        aria-controls="project-view"
+                        data-project-src="./projects/Red-Team/sentinel/index.html">
+
+                        Explorar Sentinel
+                        <i class="bx bx-right-arrow-alt"></i>
+
+                    </button>
 
                 </article>
 
@@ -372,9 +380,10 @@
             </div>
 
 
-            <!-- VISTA INDIVIDUAL DEL PROYECTO -->
+            <!-- VISTA INDIVIDUAL INTEGRADA -->
 
-            <div class="project-view" id="project-view" aria-label="Vista del proyecto" hidden>
+            <div class="project-view" id="project-view"
+                aria-label="Vista del proyecto" hidden>
 
                 <button id="close-project" class="close-btn" type="button">
 
@@ -383,14 +392,13 @@
 
                 </button>
 
-                <div class="project-content-embed" id="project-content">
-
+                <div class="project-content-embed" id="project-content"
+                    aria-live="polite">
                 </div>
 
             </div>
 
         </section>
-
 
 
         <!-- ================= LABORATORIOS ================= -->
@@ -412,7 +420,6 @@
 
             </div>
 
-
             <div class="labs-grid">
 
                 <article class="lab-card">
@@ -428,7 +435,6 @@
 
                 </article>
 
-
                 <article class="lab-card">
 
                     <i class="fab fa-linux"></i>
@@ -441,7 +447,6 @@
                     </p>
 
                 </article>
-
 
                 <article class="lab-card">
 
@@ -460,9 +465,7 @@
 
         </section>
 
-
     </main>
-
 
     <!-- JAVASCRIPT -->
     <script src="./js/script.js" defer></script>
