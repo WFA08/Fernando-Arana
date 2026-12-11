@@ -15,7 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const socialLinks = document.querySelector('.home-sci');
 
-    const animationDuration = 500;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const legacyHashes = new Map([
+        ['#inicio', '#seccion-inicio'],
+        ['#sobre-mi', '#seccion-sobremi'],
+        ['#proyectos', '#seccion-proyectos'],
+        ['#laboratorios', '#section-labs']
+    ]);
 
     let navigationTimeout = null;
 
@@ -159,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             );
 
             currentSection.classList.add('is-leaving');
+            currentSection.inert = true;
 
         }
 
@@ -172,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'is-leaving'
         );
 
-        void targetSection.offsetWidth;
+        targetSection.inert = false;
 
         targetSection.classList.add(
             'active-section',
@@ -218,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             }
 
-        }, animationDuration);
+        }, reducedMotion.matches ? 0 : 500);
 
 
         /* =====================================
@@ -228,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.forEach(link => {
 
             const isActive =
-                link.dataset.target === targetId;
+                link.hash === '#' + targetId;
 
             link.classList.toggle(
                 'active',
@@ -239,7 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 link.setAttribute(
                     'aria-current',
-                    'page'
+                    'location'
                 );
 
             } else {
@@ -266,34 +273,31 @@ document.addEventListener('DOMContentLoaded', () => {
        EVENTOS DEL NAVBAR
     ========================================= */
 
-    navLinks.forEach(link => {
-
-        link.addEventListener('click', event => {
-
-            event.preventDefault();
-
-            showSection(link.dataset.target);
-
-        });
-
-    });
-
-
-    /* =========================================
-       EVENTO DEL LOGO
-    ========================================= */
-
-    if (logoLink) {
-
-        logoLink.addEventListener('click', event => {
-
-            event.preventDefault();
-
-            showSection('seccion-inicio');
-
-        });
-
+    function getSectionFromLocation() {
+        const hash = legacyHashes.get(window.location.hash) ?? window.location.hash;
+        return Array.from(navLinks).find(link => link.hash === hash)?.hash.slice(1)
+            ?? 'seccion-inicio';
     }
+
+    function isModifiedClick(event) {
+        return event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    }
+
+    function navigate(event) {
+        if (isModifiedClick(event)) return;
+
+        event.preventDefault();
+        const { hash } = event.currentTarget;
+        if (window.location.hash !== hash) {
+            window.history.pushState(null, '', hash);
+        }
+        showSection(hash.slice(1));
+    }
+
+    navLinks.forEach(link => link.addEventListener('click', navigate));
+    logoLink?.addEventListener('click', navigate);
+    window.addEventListener('hashchange', () => showSection(getSectionFromLocation()));
 
 
     /* =========================================
@@ -883,10 +887,10 @@ document.addEventListener('DOMContentLoaded', () => {
         projectsGrid.addEventListener('click', event => {
 
             const projectButton = event.target.closest(
-                '[data-project-src]'
+                '[data-project-embed]'
             );
 
-            if (!projectButton) {
+            if (!projectButton || isModifiedClick(event)) {
 
                 return;
 
@@ -896,7 +900,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             openProject(
 
-                projectButton.dataset.projectSrc,
+                projectButton.href,
 
                 projectButton
 
@@ -978,82 +982,9 @@ document.addEventListener('DOMContentLoaded', () => {
        INICIALIZACIÓN
     ========================================= */
 
-    function initializeNavigation() {
-
-        sections.forEach(section => {
-
-            section.classList.remove(
-
-                'active-section',
-
-                'is-entering',
-
-                'is-leaving'
-
-            );
-
-            section.classList.add('hidden-section');
-
-        });
-
-        const initialSection = document.getElementById(
-            'seccion-inicio'
-        );
-
-        if (initialSection) {
-
-            initialSection.classList.remove(
-                'hidden-section'
-            );
-
-            initialSection.classList.add(
-                'active-section'
-            );
-
-        }
-
-        if (projectsGrid) {
-
-            projectsGrid.hidden = false;
-
-        }
-
-        if (projectView) {
-
-            projectView.hidden = true;
-
-        }
-
-        if (socialLinks) {
-
-            socialLinks.classList.remove(
-                'social-compact'
-            );
-
-        }
-
+    const initialSection = getSectionFromLocation();
+    if (initialSection !== 'seccion-inicio') {
+        showSection(initialSection);
     }
-
-    initializeNavigation();
-
-
-    /* =========================================
-       FUNCIONES PARA DEBUGGING
-    ========================================= */
-
-    window.portfolio = {
-
-        showSection,
-
-        openProject,
-
-        closeProject
-
-    };
-
-
-    console.log(
-        'Portfolio de Fernando Arana inicializado correctamente.'
-    );
 
 });

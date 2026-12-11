@@ -626,6 +626,9 @@ button {
     color: var(--background);
 
     font-size: 13px;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
 
     cursor: pointer;
     transition: 0.3s;

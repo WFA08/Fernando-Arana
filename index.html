@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -15,12 +14,27 @@
 
     <link rel="stylesheet" href="./style/style.css">
 
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
     <!-- Boxicons -->
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer">
+    <noscript>
+        <style>
+            .main-content-container > section.hidden-section {
+                display: flex !important;
+                position: relative;
+                opacity: 1;
+            }
+            .main-content-container > section {
+                scroll-margin-top: var(--header-height);
+            }
+        </style>
+    </noscript>
 </head>
 
 <body>
@@ -28,25 +42,25 @@
     <!-- HEADER -->
     <header class="header">
 
-        <a href="#inicio" class="logo" data-target="seccion-inicio">
+        <a href="#seccion-inicio" class="logo">
             Fernando A.
         </a>
 
         <nav class="navbar" aria-label="Navegación principal">
 
-            <a href="#inicio" data-target="seccion-inicio" class="active" aria-current="page">
+            <a href="#seccion-inicio" class="active" aria-current="location">
                 Inicio
             </a>
 
-            <a href="#sobre-mi" data-target="seccion-sobremi">
+            <a href="#seccion-sobremi">
                 Sobre mí
             </a>
 
-            <a href="#proyectos" data-target="seccion-proyectos">
+            <a href="#seccion-proyectos">
                 Proyectos
             </a>
 
-            <a href="#laboratorios" data-target="section-labs">
+            <a href="#section-labs">
                 Laboratorios
             </a>
 
@@ -119,7 +133,7 @@
             </div>
 
             <div class="home-image">
-                <img src="./assets/img/fernando.jpg" alt="Fotografía de Fernando Arana">
+                <img src="./assets/img/fernando.jpg" alt="Fotografía de Fernando Arana" width="400" height="400" decoding="async">
             </div>
 
         </section>
@@ -238,7 +252,7 @@
                         <i class="fas fa-calculator"></i>
                     </div>
 
-                    <h3>Calculadora</h3>
+                    <h3>Calculadora web</h3>
 
                     <p>
                         Aplicación de calculadora desarrollada con
@@ -246,17 +260,16 @@
                     </p>
 
                     <span class="project-tech">
-                        HTML · CSS · JavaScript
+                        Desarrollo web · HTML · CSS · JavaScript
                     </span>
 
-                    <button class="project-open-btn" type="button"
-                        aria-controls="project-view"
-                        data-project-src="./projects/calculadora/calculadora.html">
+                    <a class="project-open-btn" aria-controls="project-view"
+                        href="./projects/Web-Development/calculadora/calculadora.html" data-project-embed>
 
                         Ver proyecto
                         <i class="bx bx-right-arrow-alt"></i>
 
-                    </button>
+                    </a>
 
                 </article>
 
@@ -279,102 +292,41 @@
                     </p>
 
                     <span class="project-tech">
-                        Python · Networking · Offensive Security
+                        Red Team · Python · Redes
                     </span>
 
-                    <button class="project-open-btn" type="button"
-                        aria-controls="project-view"
-                        data-project-src="./projects/Red-Team/sentinel/index.html">
+                    <a class="project-open-btn" aria-controls="project-view"
+                        href="./projects/Red-Team/sentinel/index.html" data-project-embed>
 
                         Explorar Sentinel
                         <i class="bx bx-right-arrow-alt"></i>
 
-                    </button>
+                    </a>
 
                 </article>
 
 
-                <!-- PROYECTO 3 -->
-
                 <article class="project-card">
-
-                    <div class="project-icon">
-                        <i class="fas fa-database"></i>
+                    <div class="project-icon" aria-hidden="true">
+                        <i class="fab fa-android"></i>
                     </div>
 
-                    <h3>Proyecto 3</h3>
+                    <h3>Sentinel Access</h3>
 
                     <p>
-                        Próximamente se publicará un nuevo desarrollo.
+                        Aplicación para registrar y consultar entradas y salidas
+                        de personas y vehículos desde un dispositivo Android.
                     </p>
 
                     <span class="project-tech">
-                        En preparación
+                        Android · React Native · Expo · TypeScript
                     </span>
 
-                </article>
-
-
-                <!-- PROYECTO 4 -->
-
-                <article class="project-card">
-
-                    <div class="project-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-
-                    <h3>Proyecto 4</h3>
-
-                    <p>
-                        Próximamente se publicará un nuevo desarrollo.
-                    </p>
-
-                    <span class="project-tech">
-                        En preparación
-                    </span>
-
-                </article>
-
-
-                <!-- PROYECTO 5 -->
-
-                <article class="project-card">
-
-                    <div class="project-icon">
-                        <i class="fas fa-terminal"></i>
-                    </div>
-
-                    <h3>Proyecto 5</h3>
-
-                    <p>
-                        Próximamente se publicará un nuevo desarrollo.
-                    </p>
-
-                    <span class="project-tech">
-                        En preparación
-                    </span>
-
-                </article>
-
-
-                <!-- PROYECTO 6 -->
-
-                <article class="project-card">
-
-                    <div class="project-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-
-                    <h3>Proyecto 6</h3>
-
-                    <p>
-                        Próximamente se publicará un nuevo desarrollo.
-                    </p>
-
-                    <span class="project-tech">
-                        En preparación
-                    </span>
-
+                    <a class="project-open-btn"
+                        href="https://github.com/WFA08/Fernando-Arana/tree/main/projects/android/sentinel-access">
+                        Ver ficha del proyecto
+                        <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                    </a>
                 </article>
 
             </div>
