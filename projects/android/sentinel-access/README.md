@@ -16,3 +16,7 @@ Aplicación Android de control de acceso para registrar y consultar entradas y s
 - Usé SQLite para persistir y consultar los movimientos en el dispositivo.
 
 Esta ficha es una muestra de portafolio. La aplicación y su código fuente se mantienen privados.
+
+## Demo de portafolio
+
+La sección Proyectos del portafolio permite probar un flujo web simplificado de entradas y salidas con registros ficticios. La demo mantiene esos registros en memoria durante la sesión.

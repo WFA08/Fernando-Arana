@@ -1,0 +1,59 @@
+.demo {
+    width: min(100%, 760px);
+    margin-inline: auto;
+    padding: 4px 2px 18px;
+}
+
+.demo-heading {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.demo-heading h1 {
+    font-size: clamp(1.35rem, 5vw, 2rem);
+}
+
+.demo-heading p,
+.demo-muted {
+    color: var(--muted);
+}
+
+.demo-panel {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: clamp(12px, 4vw, 22px);
+    border: 1px solid rgba(0, 171, 240, 0.28);
+    border-radius: var(--card-radius);
+    background: var(--background-card);
+}
+
+.demo-button,
+.demo select {
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid rgba(0, 171, 240, 0.35);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+}
+
+.demo-button {
+    cursor: pointer;
+}
+
+.demo-button:hover {
+    border-color: var(--primary);
+}
+
+.demo-button.primary {
+    background: var(--primary);
+    color: var(--background);
+}
+
+.demo :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}

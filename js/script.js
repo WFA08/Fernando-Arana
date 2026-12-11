@@ -444,7 +444,7 @@ document.addEventListener('DOMContentLoaded', () => {
                ESCRITORIO: AJUSTAR SIN SCROLL
             ================================= */
 
-            if (desktopMode.matches) {
+            if (desktopMode.matches && !projectView.classList.contains('natural-layout')) {
 
                 const availableHeight =
                     projectContent.clientHeight;
@@ -607,11 +607,10 @@ document.addEventListener('DOMContentLoaded', () => {
            MODO INTEGRADO DE SENTINEL
         ===================================== */
 
-        if (
-            projectPath.pathname.endsWith(
-                '/Red-Team/sentinel/index.html'
-            )
-        ) {
+        const scaleToFit = projectPath.pathname.endsWith('/Red-Team/sentinel/index.html');
+        projectView.classList.toggle('natural-layout', !scaleToFit);
+
+        if (scaleToFit) {
 
             projectPath.searchParams.set(
                 'embed',
@@ -782,7 +781,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     width !== previousWidth;
 
                 const heightChanged =
-                    desktopMode.matches &&
+                    scaleToFit && desktopMode.matches &&
                     height !== previousHeight;
 
                 previousWidth = width;

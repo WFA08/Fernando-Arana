@@ -1,38 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/project-demo.css">
     <link rel="stylesheet" href="style.css">
-    <title>Calculadora</title>
+    <script src="script.js" defer></script>
+    <title>Calculadora web</title>
 </head>
 <body>
-    <div class="calculadora">
-        <input type="text" id="pantalla" disabled>
-        <div class="botones">
-            <button onclick="agregar('7')">7</button>
-            <button onclick="agregar('8')">8</button>
-            <button onclick="agregar('9')">9</button>
-            <button onclick="agregar('/')">/</button>
-
-            <button onclick="agregar('4')">4</button>
-            <button onclick="agregar('5')">5</button>
-            <button onclick="agregar('6')">6</button>
-            <button onclick="agregar('*')">*</button>
-
-            <button onclick="agregar('1')">1</button>
-            <button onclick="agregar('2')">2</button>
-            <button onclick="agregar('3')">3</button>
-            <button onclick="agregar('-')">-</button>
-
-            <button class="cero" onclick="agregar('0')">0</button>
-            <button onclick="agregar('.')">.</button>
-            <button onclick="agregar('+')">+</button>
-           
-            <button onclick="calcular()">=</button>
-            <button class="limpiar" onclick="limpiar()">C</button>
-        </div>
-    </div>
+    <main class="demo calculator" data-embed-content>
+        <header class="demo-heading">
+            <h1>Calculadora web</h1>
+            <p>Usa los botones o el teclado.</p>
+        </header>
+        <section class="demo-panel" aria-label="Operaciones">
+            <output id="pantalla" dir="ltr" aria-label="Pantalla de la calculadora">0</output>
+            <div class="botones">
+                <button type="button" class="demo-button" data-key="Escape" aria-label="Limpiar">C</button>
+                <button type="button" class="demo-button" data-key="(">(</button>
+                <button type="button" class="demo-button" data-key=")">)</button>
+                <button type="button" class="demo-button" data-key="Backspace" aria-label="Borrar último carácter">⌫</button>
+                <button type="button" class="demo-button" data-key="7">7</button>
+                <button type="button" class="demo-button" data-key="8">8</button>
+                <button type="button" class="demo-button" data-key="9">9</button>
+                <button type="button" class="demo-button operator" data-key="/" aria-label="Dividir">÷</button>
+                <button type="button" class="demo-button" data-key="4">4</button>
+                <button type="button" class="demo-button" data-key="5">5</button>
+                <button type="button" class="demo-button" data-key="6">6</button>
+                <button type="button" class="demo-button operator" data-key="*" aria-label="Multiplicar">×</button>
+                <button type="button" class="demo-button" data-key="1">1</button>
+                <button type="button" class="demo-button" data-key="2">2</button>
+                <button type="button" class="demo-button" data-key="3">3</button>
+                <button type="button" class="demo-button operator" data-key="-" aria-label="Restar">−</button>
+                <button type="button" class="demo-button" data-key="0">0</button>
+                <button type="button" class="demo-button" data-key=".">.</button>
+                <button type="button" class="demo-button primary" data-key="Enter" aria-label="Calcular resultado">=</button>
+                <button type="button" class="demo-button operator" data-key="+" aria-label="Sumar">+</button>
+            </div>
+        </section>
+    </main>
 </body>
-<script src="script.js"></script>
 </html>

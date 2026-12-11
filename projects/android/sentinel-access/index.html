@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Presentación y simulación de Sentinel Access, un proyecto Android de Fernando Arana.">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link rel="stylesheet" href="../../../style/project-demo.css">
+    <link rel="stylesheet" href="demo.css">
+    <script src="demo.js" defer></script>
+    <title>Sentinel Access · Proyecto Android</title>
+</head>
+<body>
+    <main class="demo access-project" data-embed-content>
+        <div class="access-hero">
+            <header class="access-intro">
+                <p class="access-platform">Android · Control de acceso</p>
+                <h1>Sentinel <span>Access</span></h1>
+                <p class="access-lead">Registro de entradas y salidas de personas y vehículos.</p>
+                <p class="demo-muted">
+                    Desarrollé esta aplicación para que un operador pueda registrar
+                    movimientos, consultar el historial y saber qué accesos siguen abiertos
+                    desde un dispositivo Android.
+                </p>
+                <ul class="access-stack" aria-label="Tecnologías">
+                    <li>React Native</li>
+                    <li>Expo</li>
+                    <li>TypeScript</li>
+                    <li>SQLite</li>
+                </ul>
+                <a class="demo-button access-github"
+                    href="https://github.com/WFA08/Fernando-Arana/tree/main/projects/android/sentinel-access"
+                    target="_blank" rel="noopener noreferrer">
+                    Ver proyecto en GitHub <span aria-hidden="true">↗</span>
+                </a>
+                <p class="access-author">Desarrollado por Fernando Arana</p>
+            </header>
+
+            <section class="access-console" aria-labelledby="simulation-title">
+                <header class="access-console-header">
+                    <h2 id="simulation-title">Simulador de accesos</h2>
+                    <p class="demo-muted">Datos ficticios</p>
+                </header>
+
+                <form id="access-form" class="access-form" aria-label="Registrar movimiento">
+                    <div class="access-fields">
+                        <div class="access-field">
+                            <label for="subject">Persona o vehículo</label>
+                            <select id="subject" name="subject">
+                                <optgroup label="Personas">
+                                    <option value="persona-1">Visitante de ejemplo 01</option>
+                                    <option value="persona-2">Visitante de ejemplo 02</option>
+                                </optgroup>
+                                <optgroup label="Vehículos">
+                                    <option value="vehiculo-1">Vehículo de ejemplo 01</option>
+                                    <option value="vehiculo-2">Vehículo de ejemplo 02</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="access-field">
+                            <label for="movement">Movimiento</label>
+                            <select id="movement" name="movement">
+                                <option value="entry">Entrada</option>
+                                <option value="exit">Salida</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="access-actions">
+                        <button class="demo-button primary" type="submit">Registrar movimiento</button>
+                        <button class="demo-button" id="reset" type="button" disabled>Reiniciar</button>
+                    </div>
+                    <p id="feedback" role="status" class="demo-muted"></p>
+                </form>
+
+                <section class="access-history" aria-labelledby="history-title">
+                    <div class="access-history-heading">
+                        <div>
+                            <h3 id="history-title">Historial</h3>
+                            <p class="demo-muted" id="inside">0 accesos abiertos</p>
+                        </div>
+                        <select id="filter" aria-label="Filtrar historial">
+                            <option value="all">Todos</option>
+                            <option value="entry">Entradas</option>
+                            <option value="exit">Salidas</option>
+                        </select>
+                    </div>
+                    <p class="access-empty demo-muted" id="empty-history">Aún no hay movimientos.</p>
+                    <ol id="history"></ol>
+                </section>
+            </section>
+        </div>
+
+        <section class="access-capabilities" aria-label="Funciones de Sentinel Access">
+            <article>
+                <h2>Registro por tipo</h2>
+                <p>Flujos para personas y vehículos según el tipo de acceso.</p>
+            </article>
+            <article>
+                <h2>Seguimiento de accesos</h2>
+                <p>Consulta los registros que siguen abiertos hasta confirmar la salida.</p>
+            </article>
+            <article>
+                <h2>Historial de movimientos</h2>
+                <p>Revisa entradas y salidas registradas desde el dispositivo.</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

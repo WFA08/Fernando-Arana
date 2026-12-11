@@ -731,7 +731,7 @@ button {
 
     html:has(
         #seccion-proyectos.active-section
-        #project-view:not([hidden])
+        #project-view:not([hidden], .natural-layout)
     ) {
         overflow-y: hidden;
     }
@@ -739,7 +739,7 @@ button {
     /* Aprovechar toda la altura disponible */
 
     #seccion-proyectos:has(
-        #project-view:not([hidden])
+        #project-view:not([hidden], .natural-layout)
     ) {
         height: 100dvh;
         min-height: 0;
@@ -761,14 +761,14 @@ button {
     */
 
     #seccion-proyectos:has(
-        #project-view:not([hidden])
+        #project-view:not([hidden], .natural-layout)
     ) .projects-content {
         display: none;
     }
 
     /* El visor ocupa todo el espacio restante */
 
-    #project-view:not([hidden]) {
+    #project-view:not([hidden], .natural-layout) {
         display: flex;
 
         flex-direction: column;
@@ -785,14 +785,14 @@ button {
         overflow: hidden;
     }
 
-    #project-view .close-btn {
+    #project-view:not(.natural-layout) .close-btn {
         flex-shrink: 0;
         align-self: flex-start;
 
         margin-bottom: 10px;
     }
 
-    #project-content {
+    #project-view:not(.natural-layout) #project-content {
         position: relative;
 
         flex: 1;
@@ -803,7 +803,7 @@ button {
         overflow: hidden;
     }
 
-    #project-content iframe {
+    #project-view:not(.natural-layout) iframe {
         position: absolute;
 
         top: 0;
